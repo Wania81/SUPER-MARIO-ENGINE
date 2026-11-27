@@ -387,9 +387,12 @@ DrawSprite:
         je   .next
         mov  bx,[bp+10]
         add  bx,16
-        sub  bx,cx                  ; screen x of this pixel
+        sub  bx,cx
+        cmp  bx,0
+        jl   .next                   ; skip pixels left of screen
         cmp  bx,320
-        jae  .next
+        jae  .next                   ; skip pixels right of screen
+
         sub  al,'0'
         cmp  al,9
         jbe  .put
