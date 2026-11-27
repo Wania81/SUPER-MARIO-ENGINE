@@ -396,7 +396,11 @@ DrawSprite:
         sub  al,'0'
         cmp  al,9
         jbe  .put
-        sub  al,7                   ; 'A'..'F' -> 10..15
+        cmp  al,17
+        jb   .next
+        cmp  al,22
+        ja   .next
+        sub  al,7
 .put:   mov  [es:bx+di],al
 .next:  loop .col
 .skip:  cld
