@@ -234,7 +234,8 @@ ExitGame:
 ;  MODULES 7, 8 : interrupt handlers
 ; ====================================================================
 ; kb_isr: INT 09h. Updates keys[] (1 = held) and pressed[] (new press).
-kb_isr: push ax
+
+kb_isr: push ax         ; Read keyboard scan code
         push bx
         push ds
         mov  ax,cs
