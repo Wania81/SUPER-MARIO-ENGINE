@@ -260,7 +260,7 @@ kb_isr: push ax         ; Read keyboard scan code
         mov  byte [keys+bx],1
         mov  byte [pressed+bx],1
         jmp  .eoi
-.rel:   mov  byte [keys+bx],0
+.rel:   mov  byte [keys+bx],0              ; Handle new key press
 .eoi:   mov  al,20h
         out  20h,al
         pop  ds
