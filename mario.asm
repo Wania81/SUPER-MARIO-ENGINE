@@ -229,6 +229,7 @@ ExitGame:
         mov  ax,4C00h
         int  21h
 
+
 ; ====================================================================
 ;  MODULES 7, 8 : interrupt handlers
 ; ====================================================================
@@ -284,6 +285,7 @@ timer_isr:
 .chain: pop  ds
         pop  ax
         jmp  far [cs:old08]
+
 
 ; ====================================================================
 ;  MODULE 2 : drawing primitives (all draw into the frame buffer)
